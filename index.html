@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculator</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+        }
+
+        #calculator {
+            width: 220px;
+            margin: auto;
+            padding: 10px;
+            background: #333;
+            border-radius: 10px;
+        }
+
+        #screen {
+            width: 200px;
+            height: 40px;
+            margin-bottom: 10px;
+            font-size: 25px;
+            text-align: right;
+        }
+
+        button {
+            width: 45px;
+            height: 45px;
+            font-size: 20px;
+            margin: 2px;
+        }
+
+        .equal {
+            background: orange;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Simple Calculator</h2>
+
+<div id="calculator">
+    <input type="text" id="screen" value="0" readonly><br>
+
+    <button onclick="press('7')">7</button>
+    <button onclick="press('8')">8</button>
+    <button onclick="press('9')">9</button>
+    <button onclick="press('/')">÷</button><br>
+
+    <button onclick="press('4')">4</button>
+    <button onclick="press('5')">5</button>
+    <button onclick="press('6')">6</button>
+    <button onclick="press('*')">×</button><br>
+
+    <button onclick="press('1')">1</button>
+    <button onclick="press('2')">2</button>
+    <button onclick="press('3')">3</button>
+    <button onclick="press('-')">-</button><br>
+
+    <button onclick="press('0')">0</button>
+    <button onclick="press('.')">.</button>
+    <button onclick="press('+')">+</button>
+    <button class="equal" onclick="calculate()">=</button>
+    <button onclick="press('C')">C</button>
+    <button onclick="press('')">DEL</button>
+</div>
+<script>
+function press(value) {
+    let screen = document.getElementById("screen");
+
+    if (value == "C") {
+        screen.value = "0";
+        return;
+    }
+    if (value == "") {
+        screen.value = screen.value.slice(0, -1);
+        if (screen.value === "") {
+            screen.value = "0";
+        }
+        return;
+    }
+
+    if (screen.value == "0") {
+        screen.value = value;
+    } else {
+        screen.value += value;
+    }
+}
+
+function calculate() {
+    let screen = document.getElementById("screen");
+    try {
+        screen.value = eval(screen.value);
+    } catch (e) {
+        screen.value = "0";
+    }
+}
+
+window.onload = function() {
+    document.addEventListener("keydown", function(event) {
+        if ((event.key >= '0' && event.key <= '9') || ['+', '-', '*', '/', '.'].includes(event.key)) {
+            press(event.key);
+        } else if (event.key === 'Enter') {
+            calculate();
+        } else if (event.key === 'Backspace') {
+            press('');
+        } else if (event.key.toLowerCase() === 'c') {
+            press('C');
+        }
+    });
+};
+</script>
+
+</body>
+</html>

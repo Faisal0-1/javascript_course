@@ -1,0 +1,93 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #e0e5ec;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* main card */
+.container {
+  width: 350px;
+  padding: 20px;
+  border-radius: 20px;
+  background: #e0e5ec;
+  box-shadow: 8px 8px 15px #a3b1c6,
+              -8px -8px 15px #ffffff;
+  text-align: center;
+  transition: 0.3s;
+}
+
+/* input */
+input {
+  width: 80%;
+  padding: 10px;
+  border: none;
+  border-radius: 12px;
+  outline: none;
+  background: #e0e5ec;
+  box-shadow: inset 4px 4px 8px #a3b1c6,
+              inset -4px -4px 8px #ffffff;
+}
+
+/* buttons */
+button {
+  margin: 8px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: #e0e5ec;
+  box-shadow: 4px 4px 8px #a3b1c6,
+              -4px -4px 8px #ffffff;
+  transition: 0.2s;
+}
+
+button:active {
+  box-shadow: inset 4px 4px 8px #a3b1c6,
+              inset -4px -4px 8px #ffffff;
+  transform: scale(0.95);
+}
+
+/* list */
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 15px;
+}
+
+li {
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 12px;
+  background: #e0e5ec;
+  box-shadow: inset 4px 4px 8px #a3b1c6,
+              inset -4px -4px 8px #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  animation: fadeIn 0.4s ease;
+}
+
+/* animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* popup */
+#popup {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 10px 15px;
+  border-radius: 10px;
+  background: #e0e5ec;
+  box-shadow: 4px 4px 10px #a3b1c6,
+              -4px -4px 10px #ffffff;
+  display: none;
+  transition: 0.3s;
+}
